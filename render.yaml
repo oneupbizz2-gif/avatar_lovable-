@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ai-avatar-backend
+    env: python
+    plan: free
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT"
+    
+  - type: worker
+    name: ai-avatar-worker
+    env: python
+    plan: free
+    buildCommand: "pip install -r worker/requirements.txt"
+    startCommand: "python worker/agent.py"

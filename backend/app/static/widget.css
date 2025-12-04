@@ -1,0 +1,91 @@
+/* Simple glass-morphism popup + floating bubble */
+#ai-widget-root {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 99999;
+}
+
+#ai-open-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    font-size: 28px;
+}
+
+#ai-popup {
+    width: 360px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    transform-origin: bottom right;
+    transition: all 240ms cubic-bezier(.2, .9, .2, 1);
+    position: relative;
+    margin-bottom: 12px;
+}
+
+#ai-popup[aria-hidden="true"] {
+    transform: scale(0.4) translateY(10px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+#ai-popup[aria-hidden="false"] {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+#avatar-glass {
+    width: 84px;
+    height: 84px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+}
+
+#tavus-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+#ai-popup-body {
+    padding: 12px;
+}
+
+#transcript {
+    min-height: 40px;
+    color: #fff;
+    font-size: 14px;
+}
+
+#controls {
+    margin-top: 8px;
+}
+
+#speak-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#close-popup {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}

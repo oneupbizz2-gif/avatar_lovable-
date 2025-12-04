@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Avatar Widget Demo</title>
+    <link rel="stylesheet" href="/widget_static/widget.css">
+</head>
+<body>
+    <!-- Floating bubble -->
+    <div id="ai-widget-root">
+        <button id="ai-open-btn" aria-label="Open AI assistant">🤖</button>
+        <div id="ai-popup" aria-hidden="true">
+            <div id="ai-popup-header">
+                <div id="avatar-glass">
+                    <!-- Tavus avatar iframe placeholder -->
+                    <iframe id="tavus-iframe" src="about:blank" title="avatar" frameborder="0"></iframe>
+                </div>
+                <button id="close-popup">✕</button>
+            </div>
+            <div id="ai-popup-body">
+                <div id="transcript"></div>
+                <div id="controls">
+                    <button id="speak-btn">Speak</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/widget_static/widget.js"></script>
+</body>
+</html>
